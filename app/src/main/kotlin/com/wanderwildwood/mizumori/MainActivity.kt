@@ -152,6 +152,7 @@ private fun Level(viewModel: LevelViewModel = viewModel()) {
             soundFailed = soundFailed,
             onSettings = { soundFailed = false; settingsOpen = true },
             onToggleDisplay = { soundFailed = false; viewModel.nextDisplay() },
+            onToggleTortoise = { viewModel.toggleTortoise() },
         )
     }
 }

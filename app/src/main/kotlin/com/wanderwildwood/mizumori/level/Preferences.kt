@@ -38,6 +38,11 @@ class Preferences(context: Context) {
         get() = store.getBoolean(BUZZ, true)
         set(value) = store.edit().putBoolean(BUZZ, value).apply()
 
+    /** The tortoise under the edge vial: seven quick taps on the vial, remembered until seven more. */
+    var tortoise: Boolean
+        get() = store.getBoolean(TORTOISE, false)
+        set(value) = store.edit().putBoolean(TORTOISE, value).apply()
+
     /** Whether anything has been calibrated at all, which the settings row reports. */
     val isCalibrated: Boolean
         get() = Orientation.entries.any {
@@ -81,6 +86,7 @@ class Preferences(context: Context) {
         const val LOCK = "lock"
         const val SOUND = "sound"
         const val BUZZ = "buzz"
+        const val TORTOISE = "tortoise"
         const val PITCH = "pitch"
         const val ROLL = "roll"
         const val BALANCE = "balance"

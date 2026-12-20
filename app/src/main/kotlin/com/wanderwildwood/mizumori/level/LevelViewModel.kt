@@ -28,6 +28,8 @@ data class LevelState(
     val lockOrientation: Boolean = false,
     val soundWhenLevel: Boolean = false,
     val buzzWhenLevel: Boolean = true,
+    /** The edge vial is drawn resting on a tortoise. Seven quick taps on it; nothing else changes. */
+    val tortoise: Boolean = false,
     val isCalibrated: Boolean = false,
     val hasSensor: Boolean = true,
     /** Set for one recomposition after a calibration, so the screen can say so. */
@@ -49,6 +51,7 @@ class LevelViewModel(application: Application) : AndroidViewModel(application) {
             lockOrientation = preferences.lockOrientation,
             soundWhenLevel = preferences.soundWhenLevel,
             buzzWhenLevel = preferences.buzzWhenLevel,
+            tortoise = preferences.tortoise,
             isCalibrated = preferences.isCalibrated,
             hasSensor = hasAccelerometer(application),
         )
@@ -138,6 +141,11 @@ class LevelViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleSound() {
         preferences.soundWhenLevel = !preferences.soundWhenLevel
         _state.update { it.copy(soundWhenLevel = preferences.soundWhenLevel) }
+    }
+
+    fun toggleTortoise() {
+        preferences.tortoise = !preferences.tortoise
+        _state.update { it.copy(tortoise = preferences.tortoise) }
     }
 
     fun toggleBuzz() {

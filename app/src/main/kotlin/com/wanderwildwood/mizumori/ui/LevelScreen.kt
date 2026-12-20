@@ -1,6 +1,8 @@
 package com.wanderwildwood.mizumori.ui
 
+import android.os.SystemClock
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +20,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -34,6 +38,7 @@ import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.mizumori.R
 import com.wanderwildwood.mizumori.core.Angles
 import com.wanderwildwood.mizumori.core.ScreenFrame
+import com.wanderwildwood.mizumori.core.TapCount
 import com.wanderwildwood.mizumori.level.LevelState
 
 /**
@@ -52,6 +57,7 @@ fun LevelScreen(
     soundFailed: Boolean,
     onSettings: () -> Unit,
     onToggleDisplay: () -> Unit,
+    onToggleTortoise: () -> Unit = {},
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
@@ -89,7 +95,7 @@ fun LevelScreen(
                     Box(
                         modifier = Modifier.weight(1f).fillMaxHeight().padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Vial(state, rotation, Modifier.fillMaxWidth().height(availableHeight - 16.dp)) }
+                    ) { Vial(state, rotation, onToggleTortoise, Modifier.fillMaxWidth().height(availableHeight - 16.dp)) }
                     Column(
                         modifier = Modifier.weight(1f),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -101,7 +107,12 @@ fun LevelScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Spacer(Modifier.height(20.dp))
-                    Vial(state, rotation, Modifier.fillMaxWidth().height(if (reading.orientation.isFlat) 260.dp else 120.dp))
+                    val vialHeight = when {
+                        reading.orientation.isFlat -> 260.dp
+                        state.tortoise -> 214.dp
+                        else -> 120.dp
+                    }
+                    Vial(state, rotation, onToggleTortoise, Modifier.fillMaxWidth().height(vialHeight))
                     Spacer(Modifier.height(20.dp))
                     Readout(state, soundFailed, onToggleDisplay)
                 }
@@ -112,7 +123,7 @@ fun LevelScreen(
 
 /** The vial for however the phone is lying, drawn for however the screen is turned. */
 @Composable
-private fun Vial(state: LevelState, rotation: Int, modifier: Modifier) {
+private fun Vial(state: LevelState, rotation: Int, onToggleTortoise: () -> Unit, modifier: Modifier) {
     val reading = state.reading ?: return
     val said = stringResource(if (state.isLevel) R.string.vial_level else R.string.vial_not_level)
     val modifier = modifier.semantics { contentDescription = said }
@@ -120,7 +131,18 @@ private fun Vial(state: LevelState, rotation: Int, modifier: Modifier) {
         val (right, down) = ScreenFrame.flat(reading, rotation)
         FlatVial(rightDegrees = right, downDegrees = down, isLevel = state.isLevel, modifier = modifier)
     } else {
-        EdgeVial(degrees = ScreenFrame.edge(reading, rotation), isLevel = state.isLevel, modifier = modifier)
+        // Seven quick taps on the tube put it on a tortoise's back, and seven more take it off.
+        // Counted with a bare tap detector rather than clickable, so the vial does not become a
+        // button: no ripple, and nothing new for TalkBack to offer.
+        val taps = remember { TapCount() }
+        EdgeVial(
+            degrees = ScreenFrame.edge(reading, rotation),
+            isLevel = state.isLevel,
+            tortoise = state.tortoise,
+            modifier = modifier.pointerInput(Unit) {
+                detectTapGestures { if (taps.tap(SystemClock.uptimeMillis())) onToggleTortoise() }
+            },
+        )
     }
 }
 

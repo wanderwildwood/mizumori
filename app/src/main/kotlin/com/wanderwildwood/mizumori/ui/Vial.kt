@@ -8,6 +8,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.vectorResource
+import com.wanderwildwood.mizumori.R
 import androidx.compose.ui.unit.dp
 import com.wanderwildwood.mizumori.core.Angles
 
@@ -36,31 +41,70 @@ private const val FLAT_RANGE_DEGREES = 6f
  * Wider than it is tall, with the bubble running left and right, because that is what a
  * spirit level looks like and the shape itself says which way to read it. [degrees] is
  * positive towards the right of the screen, whichever way the screen is turned.
+ *
+ * With [tortoise] (seven quick taps on the vial) a shorter tube rests on the shell of a
+ * Hermann's tortoise. The bubble behaves exactly as before; only the travel is shorter.
  */
 @Composable
-fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier) {
+fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier, tortoise: Boolean = false) {
     val levelInk = levelColour(Color.Black)
+    val tortoisePainter = if (tortoise) rememberVectorPainter(ImageVector.vectorResource(R.drawable.level_tortoise)) else null
     run {
         Canvas(modifier = modifier) {
             val stroke = 3.dp.toPx()
-            val bubbleRadius = 26.dp.toPx()
             val inset = 8.dp.toPx()
 
-            val tubeHeight = bubbleRadius * 2 + stroke * 3
-            val tubeTop = (size.height - tubeHeight) / 2f
-            val travel = (size.width - inset * 2 - bubbleRadius * 2 - stroke * 2) / 2f
+            // Without the tortoise the tube is the full width, centred. With it, the tube is a
+            // shorter one resting on the highest point of the shell, and the two together are
+            // centred in the space.
+            val bubbleRadius: Float
+            val tubeLeft: Float
+            val tubeWidth: Float
+            val tubeTop: Float
+            if (tortoisePainter != null) {
+                bubbleRadius = 18.dp.toPx()
+                val tubeHeight = bubbleRadius * 2 + stroke * 3
+                val drawWidth = minOf(size.width, (size.height - tubeHeight) * TORTOISE_W / TORTOISE_H)
+                val drawHeight = drawWidth * TORTOISE_H / TORTOISE_W
+                val peakDrop = drawHeight * TORTOISE_PEAK_Y / TORTOISE_H
+                val left = (size.width - drawWidth) / 2f
+                tubeTop = (size.height - (tubeHeight + drawHeight - peakDrop)) / 2f
+                val drawTop = tubeTop + tubeHeight - peakDrop
+                val peakX = left + drawWidth * TORTOISE_PEAK_X / TORTOISE_W
+                tubeWidth = drawWidth * 0.62f
+                tubeLeft = (peakX - tubeWidth / 2f).coerceIn(0f, size.width - tubeWidth)
+                translate(left, drawTop) {
+                    with(tortoisePainter) { draw(Size(drawWidth, drawHeight)) }
+                }
+            } else {
+                bubbleRadius = 26.dp.toPx()
+                val tubeHeight = bubbleRadius * 2 + stroke * 3
+                tubeTop = (size.height - tubeHeight) / 2f
+                tubeLeft = inset
+                tubeWidth = size.width - inset * 2
+            }
 
-            // the tube
+            val tubeHeight = bubbleRadius * 2 + stroke * 3
+            val travel = (tubeWidth - bubbleRadius * 2 - stroke * 2) / 2f
+
+            // the tube, white inside so nothing drawn under it shows through
+            val corner = androidx.compose.ui.geometry.CornerRadius(tubeHeight / 2f)
+            drawRoundRect(
+                color = Color.White,
+                topLeft = Offset(tubeLeft, tubeTop),
+                size = Size(tubeWidth, tubeHeight),
+                cornerRadius = corner,
+            )
             drawRoundRect(
                 color = Color.Black,
-                topLeft = Offset(inset, tubeTop),
-                size = Size(size.width - inset * 2, tubeHeight),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(tubeHeight / 2f),
+                topLeft = Offset(tubeLeft, tubeTop),
+                size = Size(tubeWidth, tubeHeight),
+                cornerRadius = corner,
                 style = Stroke(width = stroke),
             )
 
             // the two centre marks a bubble is read against
-            val centre = size.width / 2f
+            val centre = tubeLeft + tubeWidth / 2f
             listOf(centre - bubbleRadius, centre + bubbleRadius).forEach { x ->
                 drawLine(
                     color = Color.Black,
@@ -82,6 +126,12 @@ fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** The tortoise drawing's viewport, and the highest point of its shell, in R.drawable.level_tortoise. */
+private const val TORTOISE_W = 922f
+private const val TORTOISE_H = 500f
+private const val TORTOISE_PEAK_X = 565f
+private const val TORTOISE_PEAK_Y = 6f
 
 /**
  * The two-axis bullseye, for a phone lying on its back.

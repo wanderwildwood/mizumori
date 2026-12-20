@@ -20,7 +20,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import kotlinx.coroutines.delay
@@ -77,8 +84,9 @@ fun LevelScreen(
             announceTortoise.value = false
         }
     }
+    val partying = showsColour && state.tortoise && state.isLevel && state.reading?.orientation?.isFlat == false
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = if (partying) rainbow() else MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBarMMD(
                 title = { TextMMD(text = stringResource(R.string.app_name)) },
@@ -283,3 +291,24 @@ internal fun BarButton(
 
 /** How long the calm-mode line stays after the tortoise arrives. */
 private const val TORTOISE_ANNOUNCE_MS = 4_000L
+
+/**
+ * Tortoise mode, level, on a colour screen: the whole background sweeps slowly round the colour
+ * wheel for as long as it stays level. One smooth turn every [RAINBOW_TURN_MS], never a flash,
+ * and pale enough that the black drawing and numbers stay easy to read on top. E Ink phones
+ * never get here ([showsColour]).
+ */
+@Composable
+private fun rainbow(): Color {
+    val hue by rememberInfiniteTransition(label = "rainbow").animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(tween(RAINBOW_TURN_MS, easing = LinearEasing)),
+        label = "hue",
+    )
+    val colour = Color.hsv(hue % 360f, 0.45f, 1f)
+    // Dark mode turns the window inside out; draw the colour already inverted so it comes out right.
+    return if (DarkMode.on) inverted(colour) else colour
+}
+
+private const val RAINBOW_TURN_MS = 6_000

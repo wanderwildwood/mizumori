@@ -8,7 +8,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Path
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.vectorResource
@@ -49,6 +58,8 @@ private const val FLAT_RANGE_DEGREES = 6f
 fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier, tortoise: Boolean = false) {
     val levelInk = levelColour(Color.Black)
     val tortoisePainter = if (tortoise) rememberVectorPainter(ImageVector.vectorResource(R.drawable.level_tortoise)) else null
+    val jawOpen = remember { mutableStateOf(false) }
+    Chewing(tortoise, isLevel, jawOpen)
     run {
         Canvas(modifier = modifier) {
             val stroke = 3.dp.toPx()
@@ -73,8 +84,21 @@ fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier, to
                 val peakX = left + drawWidth * TORTOISE_PEAK_X / TORTOISE_W
                 tubeWidth = drawWidth * 0.62f
                 tubeLeft = (peakX - tubeWidth / 2f).coerceIn(0f, size.width - tubeWidth)
-                translate(left, drawTop) {
-                    with(tortoisePainter) { draw(Size(drawWidth, drawHeight)) }
+                val scale = drawWidth / TORTOISE_W
+                withTransform({
+                    translate(left, drawTop)
+                    scale(scale, scale, pivot = Offset.Zero)
+                }) {
+                    val whole = Size(TORTOISE_W, TORTOISE_H)
+                    if (!jawOpen.value) {
+                        with(tortoisePainter) { draw(whole) }
+                    } else {
+                        // Everything but the lower jaw where it is, then the jaw tipped open on its hinge.
+                        clipPath(JAW, ClipOp.Difference) { with(tortoisePainter) { draw(whole) } }
+                        rotate(JAW_OPEN_DEGREES, pivot = JAW_HINGE) {
+                            clipPath(JAW) { with(tortoisePainter) { draw(whole) } }
+                        }
+                    }
                 }
             } else {
                 bubbleRadius = 26.dp.toPx()
@@ -126,6 +150,50 @@ fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier, to
         }
     }
 }
+
+/**
+ * A few slow bites when the tortoise appears and each time the reading comes level, then
+ * still. Two frames, shut and open, because on E Ink every frame is a redraw: a tortoise
+ * chewing for as long as the app is open would keep that corner of the panel flickering.
+ */
+@Composable
+private fun Chewing(tortoise: Boolean, isLevel: Boolean, jawOpen: MutableState<Boolean>) {
+    val shown = remember { mutableStateOf(false) }
+    LaunchedEffect(tortoise, isLevel) {
+        jawOpen.value = false
+        val justArrived = tortoise && !shown.value
+        shown.value = tortoise
+        if (!tortoise || !(justArrived || isLevel)) return@LaunchedEffect
+        repeat(BITES) {
+            delay(BITE_SHUT_MS)
+            jawOpen.value = true
+            delay(BITE_OPEN_MS)
+            jawOpen.value = false
+        }
+    }
+}
+
+private const val BITES = 4
+private const val BITE_OPEN_MS = 350L
+private const val BITE_SHUT_MS = 450L
+
+/** The lower jaw, below the line of the mouth, in the drawing's viewport; it opens on a hinge at the back. */
+private val JAW = Path().apply {
+    moveTo(6f, 204f)
+    lineTo(24f, 198f)
+    lineTo(36f, 200f)
+    lineTo(48f, 203f)
+    lineTo(60f, 209f)
+    lineTo(72f, 210f)
+    lineTo(84f, 212f)
+    lineTo(96f, 214f)
+    lineTo(104f, 220f)
+    lineTo(104f, 252f)
+    lineTo(0f, 252f)
+    close()
+}
+private val JAW_HINGE = Offset(104f, 228f)
+private const val JAW_OPEN_DEGREES = -10f
 
 /** The tortoise drawing's viewport, and the highest point of its shell, in R.drawable.level_tortoise. */
 private const val TORTOISE_W = 922f

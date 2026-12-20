@@ -20,7 +20,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +32,8 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -59,6 +64,19 @@ fun LevelScreen(
     onToggleDisplay: () -> Unit,
     onToggleTortoise: () -> Unit = {},
 ) {
+    // Said for a few seconds when seven taps have just put the level on the tortoise; not when
+    // the app opens with it already there.
+    val wasTortoise = remember { mutableStateOf(state.tortoise) }
+    val announceTortoise = remember { mutableStateOf(false) }
+    LaunchedEffect(state.tortoise) {
+        val arrived = state.tortoise && !wasTortoise.value
+        wasTortoise.value = state.tortoise
+        announceTortoise.value = arrived
+        if (arrived) {
+            delay(TORTOISE_ANNOUNCE_MS)
+            announceTortoise.value = false
+        }
+    }
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
@@ -99,7 +117,7 @@ fun LevelScreen(
                     Column(
                         modifier = Modifier.weight(1f),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                    ) { Readout(state, soundFailed, onToggleDisplay) }
+                    ) { Readout(state, soundFailed, announceTortoise.value, onToggleDisplay) }
                 }
             } else {
                 Column(
@@ -114,7 +132,7 @@ fun LevelScreen(
                     }
                     Vial(state, rotation, onToggleTortoise, Modifier.fillMaxWidth().height(vialHeight))
                     Spacer(Modifier.height(20.dp))
-                    Readout(state, soundFailed, onToggleDisplay)
+                    Readout(state, soundFailed, announceTortoise.value, onToggleDisplay)
                 }
             }
         }
@@ -148,7 +166,7 @@ private fun Vial(state: LevelState, rotation: Int, onToggleTortoise: () -> Unit,
 
 /** The angle in words and a press on it changes what the number means. */
 @Composable
-private fun Readout(state: LevelState, soundFailed: Boolean, onToggleDisplay: () -> Unit) {
+private fun Readout(state: LevelState, soundFailed: Boolean, announceTortoise: Boolean, onToggleDisplay: () -> Unit) {
     val reading = state.reading ?: return
     Column(
         modifier = Modifier
@@ -185,6 +203,24 @@ private fun Readout(state: LevelState, soundFailed: Boolean, onToggleDisplay: ()
         if (state.lockOrientation) {
             Spacer(Modifier.height(4.dp))
             TextMMD(text = stringResource(R.string.level_orientation_locked), style = MaterialTheme.typography.labelSmall)
+        }
+
+        if (announceTortoise) {
+            Spacer(Modifier.height(12.dp))
+            TextMMD(
+                text = stringResource(R.string.level_tortoise_on),
+                // An old arcade screen's lettering, as on wanderthe.dev. Departure Mono is drawn on an
+                // 11-pixel grid, so it is set at twice that on the Kompakt's panel (22 px at 1.5x) to
+                // keep every pixel of the letters square and sharp.
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontFamily = FontFamily(Font(R.font.departure_mono)),
+                    fontWeight = FontWeight.Normal,
+                    fontSize = (22f / 1.5f).sp,
+                    lineHeight = 22.sp,
+                ),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
         }
 
         // Said when the tone for "Sound when level" could not play; gone at the next press.
@@ -244,3 +280,6 @@ internal fun BarButton(
         )
     }
 }
+
+/** How long the calm-mode line stays after the tortoise arrives. */
+private const val TORTOISE_ANNOUNCE_MS = 4_000L

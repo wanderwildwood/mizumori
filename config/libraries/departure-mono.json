@@ -1,0 +1,8 @@
+{
+  "uniqueId": "departure-mono-font",
+  "name": "Departure Mono typeface",
+  "description": "The pixel typeface of the calm-mode line the tortoise brings.",
+  "developers": [{ "name": "Helena Zhang" }],
+  "website": "https://departuremono.com/",
+  "licenses": ["OFL-1.1"]
+}

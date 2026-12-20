@@ -36,6 +36,7 @@
     <string name="settings_lock_note">Keeps measuring the way it is being held now, even if it is turned.</string>
     <string name="settings_sound">Sound when level</string>
     <string name="settings_sound_note">For a surface you cannot see the screen from.</string>
+    <string name="settings_buzz">Buzz when level</string>
     <!-- A setting's value: switched on -->
     <string name="settings_on">On</string>
     <!-- A setting's value: switched off -->

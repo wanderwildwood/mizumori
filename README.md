@@ -36,12 +36,15 @@ trust and press Calibrate. A phone rarely sits at the same angle on its back as 
 edge — the camera bump alone sees to that — so one offset for all five ways of holding it
 would correct one and spoil four.
 
-**Sound when level**, for a surface you cannot see the screen from.
+**Sound when level**, for a surface you cannot see the screen from, and **Buzz when
+level** (on until you switch it off): one short buzz the moment it comes level.
+
+**Green when level** on a phone with a colour screen. On E Ink it stays black and white.
 
 ## What it does not do
 
-No permissions at all. Android does not gate the motion sensors, so there is nothing to
-ask for and nothing to grant. There is no network code in it.
+One permission, `VIBRATE`, for the buzz; Android grants it at install and never asks. The
+motion sensors need none. There is no network code in it.
 
 The accelerometer runs only while the app is the screen you are looking at.
 

@@ -33,6 +33,11 @@ class Preferences(context: Context) {
         get() = store.getBoolean(SOUND, false)
         set(value) = store.edit().putBoolean(SOUND, value).apply()
 
+    /** One short buzz when it comes level, felt in the hand. On until it is switched off. */
+    var buzzWhenLevel: Boolean
+        get() = store.getBoolean(BUZZ, true)
+        set(value) = store.edit().putBoolean(BUZZ, value).apply()
+
     /** Whether anything has been calibrated at all, which the settings row reports. */
     val isCalibrated: Boolean
         get() = Orientation.entries.any {
@@ -75,6 +80,7 @@ class Preferences(context: Context) {
         const val DISPLAY = "display"
         const val LOCK = "lock"
         const val SOUND = "sound"
+        const val BUZZ = "buzz"
         const val PITCH = "pitch"
         const val ROLL = "roll"
         const val BALANCE = "balance"

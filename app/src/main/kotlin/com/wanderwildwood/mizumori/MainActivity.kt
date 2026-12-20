@@ -26,6 +26,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mudita.mmd.ThemeMMD
+import com.wanderwildwood.mizumori.device.buzz
+import com.wanderwildwood.mizumori.device.vibrator
 import com.wanderwildwood.mizumori.level.LevelViewModel
 import com.wanderwildwood.mizumori.ui.ArmedScope
 import com.wanderwildwood.mizumori.ui.LevelScreen
@@ -122,6 +124,12 @@ private fun Level(viewModel: LevelViewModel = viewModel()) {
         }
     }
 
+    // The buzz rides the same edge as the tone: once as it comes level, not again while it stays.
+    val vibrator = remember(context) { vibrator(context) }
+    LaunchedEffect(state.isLevel, state.buzzWhenLevel) {
+        if (state.isLevel && state.buzzWhenLevel && vibrator != null) buzz(vibrator)
+    }
+
     if (settingsOpen) {
         // Back closes Settings onto the level, as its close button does, rather than leaving the app.
         BackHandler { settingsOpen = false }
@@ -131,6 +139,8 @@ private fun Level(viewModel: LevelViewModel = viewModel()) {
             onDisplay = viewModel::nextDisplay,
             onLock = viewModel::toggleLock,
             onSound = viewModel::toggleSound,
+            canBuzz = vibrator != null,
+            onBuzz = viewModel::toggleBuzz,
             onCalibrate = viewModel::calibrate,
             hasCalibrationHere = viewModel::hasCalibrationHere,
             onResetCalibration = viewModel::resetCalibration,

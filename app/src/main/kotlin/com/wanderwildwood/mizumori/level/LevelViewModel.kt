@@ -27,6 +27,7 @@ data class LevelState(
     val display: Display = Display.DEGREES,
     val lockOrientation: Boolean = false,
     val soundWhenLevel: Boolean = false,
+    val buzzWhenLevel: Boolean = true,
     val isCalibrated: Boolean = false,
     val hasSensor: Boolean = true,
     /** Set for one recomposition after a calibration, so the screen can say so. */
@@ -47,6 +48,7 @@ class LevelViewModel(application: Application) : AndroidViewModel(application) {
             display = preferences.display,
             lockOrientation = preferences.lockOrientation,
             soundWhenLevel = preferences.soundWhenLevel,
+            buzzWhenLevel = preferences.buzzWhenLevel,
             isCalibrated = preferences.isCalibrated,
             hasSensor = hasAccelerometer(application),
         )
@@ -77,6 +79,7 @@ class LevelViewModel(application: Application) : AndroidViewModel(application) {
                 display = preferences.display,
                 lockOrientation = preferences.lockOrientation,
                 soundWhenLevel = preferences.soundWhenLevel,
+                buzzWhenLevel = preferences.buzzWhenLevel,
                 isCalibrated = preferences.isCalibrated,
             )
         }
@@ -135,6 +138,11 @@ class LevelViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleSound() {
         preferences.soundWhenLevel = !preferences.soundWhenLevel
         _state.update { it.copy(soundWhenLevel = preferences.soundWhenLevel) }
+    }
+
+    fun toggleBuzz() {
+        preferences.buzzWhenLevel = !preferences.buzzWhenLevel
+        _state.update { it.copy(buzzWhenLevel = preferences.buzzWhenLevel) }
     }
 
     /**

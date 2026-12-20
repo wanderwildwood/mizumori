@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!--
-      No permissions at all. A level reads the accelerometer, and Android does not gate
-      the motion sensors behind a permission, so there is nothing here to ask for and
-      nothing to grant.
+      One permission, VIBRATE, for "Buzz when level". It is granted at install and never
+      asked for. A level reads the accelerometer, and Android does not gate the motion
+      sensors behind a permission, so there is nothing else here to ask for or grant.
 
       Upstream declares WAKE_LOCK to keep the screen on. This does not need it: the same
       job is done by the FLAG_KEEP_SCREEN_ON window flag set in MainActivity, which
@@ -14,6 +14,8 @@
       off. That was wrong: the display really does go off and the phone locks, and a level
       you have to wake up is a level you have to move.
     -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <uses-feature
         android:name="android.hardware.sensor.accelerometer"
         android:required="true" />

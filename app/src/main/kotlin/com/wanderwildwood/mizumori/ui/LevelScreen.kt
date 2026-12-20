@@ -157,6 +157,7 @@ private fun Readout(state: LevelState, soundFailed: Boolean, onToggleDisplay: ()
             text = if (state.isLevel) stringResource(R.string.level_is_level) else " ",
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Medium,
+            color = levelColour(MaterialTheme.colorScheme.onSurface),
         )
 
         if (state.lockOrientation) {

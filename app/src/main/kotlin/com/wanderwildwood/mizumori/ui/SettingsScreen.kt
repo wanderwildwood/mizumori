@@ -49,6 +49,8 @@ fun SettingsScreen(
     onDisplay: () -> Unit,
     onLock: () -> Unit,
     onSound: () -> Unit,
+    canBuzz: Boolean,
+    onBuzz: () -> Unit,
     onCalibrate: () -> Unit,
     hasCalibrationHere: () -> Boolean,
     onResetCalibration: () -> Unit,
@@ -114,6 +116,16 @@ fun SettingsScreen(
                     note = stringResource(R.string.settings_sound_note),
                     onClick = onSound,
                 )
+            }
+            // Only on a phone that can buzz: a switch that does nothing is worse than none.
+            if (canBuzz) {
+                item {
+                    Setting(
+                        title = stringResource(R.string.settings_buzz),
+                        value = if (state.buzzWhenLevel) stringResource(R.string.settings_on) else stringResource(R.string.settings_off),
+                        onClick = onBuzz,
+                    )
+                }
             }
             item {
                 Setting(

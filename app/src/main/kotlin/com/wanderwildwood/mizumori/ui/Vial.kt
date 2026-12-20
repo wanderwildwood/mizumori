@@ -22,6 +22,8 @@ import com.wanderwildwood.mizumori.core.Angles
  * The bubble is a ring, and fills solid only when the reading is level. That is the
  * whole of the feedback: on a panel with sixteen greys and a slow repaint, a shape
  * changing weight is legible across a room and a colour change is not legible at all.
+ * On a phone with a colour screen the level ring is also drawn green ([levelColour]); on E Ink
+ * it stays black.
  */
 
 /** How far off level puts the bubble against the end of its travel. */
@@ -37,6 +39,7 @@ private const val FLAT_RANGE_DEGREES = 6f
  */
 @Composable
 fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier) {
+    val levelInk = levelColour(Color.Black)
     run {
         Canvas(modifier = modifier) {
             val stroke = 3.dp.toPx()
@@ -74,6 +77,7 @@ fun EdgeVial(degrees: Float, isLevel: Boolean, modifier: Modifier = Modifier) {
                 radius = bubbleRadius,
                 stroke = stroke,
                 filled = isLevel,
+                levelInk = levelInk,
             )
         }
     }
@@ -92,6 +96,7 @@ fun FlatVial(
     isLevel: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    val levelInk = levelColour(Color.Black)
     run {
         Canvas(modifier = modifier) {
             val stroke = 3.dp.toPx()
@@ -150,6 +155,7 @@ fun FlatVial(
                 radius = bubbleRadius,
                 stroke = stroke,
                 filled = isLevel,
+                levelInk = levelInk,
             )
         }
     }
@@ -172,10 +178,11 @@ private fun DrawScope.drawBubble(
     radius: Float,
     stroke: Float,
     filled: Boolean,
+    levelInk: Color,
 ) {
     drawCircle(color = Color.White, radius = radius, center = centre)
     drawCircle(
-        color = Color.Black,
+        color = if (filled) levelInk else Color.Black,
         radius = radius,
         center = centre,
         style = Stroke(width = if (filled) stroke * 3f else stroke),

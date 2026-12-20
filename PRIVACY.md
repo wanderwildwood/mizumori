@@ -1,14 +1,16 @@
 # Privacy
 
-Level asks for nothing, stores nothing about you, and has no way to reach the network.
+Level asks you for nothing, stores nothing about you, and has no way to reach the network.
 
 That is the whole policy. The rest of this page is the evidence for it, because a privacy
 policy that cannot be checked is just a promise.
 
-## No permissions
+## One permission: vibrate
 
-`app/src/main/AndroidManifest.xml` declares **no `uses-permission` at all**. Android does
-not gate the motion sensors behind a permission, so a level has nothing to ask for.
+`app/src/main/AndroidManifest.xml` declares **one `uses-permission`: `VIBRATE`**, for "Buzz
+when level". It only runs the phone's vibration motor; Android grants it at install and
+never asks you. Android does not gate the motion sensors behind a permission, so a level
+has nothing else to ask for.
 
 There is no `INTERNET` permission. Without it Android will not let the app open a network
 connection, so nothing it knows could leave the phone even by accident.
@@ -20,12 +22,13 @@ and Android drops it by itself the moment the app is no longer in front.
 
 ## What is stored
 
-Five things, all in `SharedPreferences`, visible in `level/Preferences.kt` and
+Six things, all in `SharedPreferences`, visible in `level/Preferences.kt` and
 `ui/DarkMode.kt`:
 
 - whether you read it in degrees or percent,
 - whether the orientation is locked,
 - whether it beeps when level,
+- whether it buzzes when level,
 - your calibration offsets — three small numbers for each of the five ways of holding the
   phone,
 - whether dark mode is on, and Home's dark switch as last heard.
@@ -48,13 +51,14 @@ component library, and nothing else.
 aapt2 dump badging app-release.apk | grep uses-permission
 ```
 
-That prints every permission the built app actually carries. It prints exactly one line:
+That prints every permission the built app actually carries. It prints exactly two lines:
 
 ```
+uses-permission: name='android.permission.VIBRATE'
 uses-permission: name='com.wanderwildwood.mizumori.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 ```
 
-That one is not mine and is not a permission in the sense you care about. AndroidX defines
+The first is the buzz. The second is not mine and is not a permission in the sense you care about. AndroidX defines
 it automatically for every app; it is a signature-level permission scoped to this package,
 which only this app can hold, and it exists so that a broadcast receiver registered at
 runtime is not exported to other apps. It grants access to nothing.

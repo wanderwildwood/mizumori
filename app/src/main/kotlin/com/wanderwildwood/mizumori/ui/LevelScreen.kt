@@ -46,7 +46,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mudita.mmd.components.text.TextMMD
-import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.mizumori.R
 import com.wanderwildwood.mizumori.core.Angles
 import com.wanderwildwood.mizumori.core.ScreenFrame

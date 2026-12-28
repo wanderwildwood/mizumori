@@ -39,7 +39,7 @@ would correct one and spoil four.
 **Sound when level**, for a surface you cannot see the screen from, and **Buzz when
 level** (on until you switch it off): one short buzz the moment it comes level.
 
-**Green when level** on a phone with a colour screen. On E Ink it stays black and white.
+**Green when level** on a phone with a color screen. On E Ink it stays black and white.
 
 ## What it does not do
 

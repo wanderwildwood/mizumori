@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
 /**
- * The three icons this app draws, all Material Symbols (Apache-2.0), kept as the path
+ * The icons this app draws, all Material Symbols (Apache-2.0), kept as the path
  * data they ship as. Everything else on the screen is a word or a mark drawn by hand.
  */
 object Icons {
@@ -32,6 +32,11 @@ object Icons {
             )
             .clearGroup()
             .build()
+
+    val Back: ImageVector = symbol("Back", "m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z")
+
+    // At the end of a row that opens a page.
+    val Chevron: ImageVector = symbol("Chevron", "M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z")
 
     val Close: ImageVector = symbol("Close", "m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z")
 

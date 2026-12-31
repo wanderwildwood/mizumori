@@ -30,19 +30,18 @@
     <!-- Top bar: icon descriptions read aloud by a screen reader -->
     <string name="settings_cd_close">Close</string>
     <string name="settings_cd_about">About</string>
+    <string name="settings_cd_back">Back</string>
     <!-- How the angle is shown: in degrees or as a percentage slope -->
     <string name="settings_read_as">Read as</string>
     <string name="settings_display_degrees">Degrees</string>
     <string name="settings_display_percent">Percent</string>
     <string name="settings_lock">Lock orientation</string>
-    <string name="settings_lock_note">Keeps measuring the way it is being held now, even if it is turned.</string>
+    <string name="settings_lock_note">Measures as it is held now</string>
     <string name="settings_sound">Sound when level</string>
-    <string name="settings_sound_note">For a surface you cannot see the screen from.</string>
+    <string name="settings_sound_note">For when you cannot see it</string>
     <string name="settings_buzz">Buzz when level</string>
-    <!-- A setting's value: switched on -->
-    <string name="settings_on">On</string>
-    <!-- A setting's value: switched off -->
-    <string name="settings_off">Off</string>
+    <!-- The row that opens the calibration page, and that page's title -->
+    <string name="settings_calibration">Calibration</string>
     <!-- Button-like row (verb) -->
     <string name="settings_calibrate">Calibrate</string>
     <!-- The calibration's state: one has been saved (past participle, "is set") -->

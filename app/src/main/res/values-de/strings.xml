@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Level</string>
+
+    <!-- ============================================================ -->
+    <!-- Level screen: the vial and the reading -->
+
+    <!-- Top bar: icon description read aloud by a screen reader -->
+    <string name="level_cd_settings">Einstellungen</string>
+    <!-- Shown until the first sensor reading arrives -->
+    <string name="level_finding">Wasserwaage wird ermittelt…</string>
+    <!-- Under the lying-flat reading: the angle side to side (lowercase in the English) -->
+    <string name="level_axis_across">quer</string>
+    <!-- Under the lying-flat reading: the angle end to end (lowercase in the English) -->
+    <string name="level_axis_along">längs</string>
+    <!-- Under the reading, only when the phone is level (adjective: "it is level"), not the app's name -->
+    <string name="level_is_level">Waagerecht</string>
+    <!-- Shown when the orientation lock setting is on -->
+    <string name="level_orientation_locked">Ausrichtung gesperrt</string>
+    <!-- Under the reading when the "Sound when level" tone could not play on this phone -->
+    <string name="level_sound_failed">Der Ton konnte auf diesem Telefon nicht abgespielt werden.</string>
+    <!-- Shown for a few seconds after seven quick taps put the level on the tortoise. -->
+    <string name="level_tortoise_on">SCHILDKRÖTEN-GEISTEWAAGE\n100% Chillmodus aktiviert</string>
+    <string name="level_no_sensor">Dieses Telefon hat keinen Beschleunigungssensor und kann daher keine Wasserwaage sein.</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <!-- Top bar: icon descriptions read aloud by a screen reader -->
+    <string name="settings_cd_close">Schließen</string>
+    <string name="settings_cd_about">Über</string>
+    <!-- How the angle is shown: in degrees or as a percentage slope -->
+    <string name="settings_read_as">Anzeigen als</string>
+    <string name="settings_display_degrees">Grad</string>
+    <string name="settings_display_percent">Prozent</string>
+    <string name="settings_lock">Ausrichtung sperren</string>
+    <string name="settings_lock_note">Misst weiter so, wie das Telefon gerade gehalten wird, auch wenn es gedreht wird.</string>
+    <string name="settings_sound">Ton, wenn waagerecht</string>
+    <string name="settings_sound_note">Für eine Fläche, auf die du den Bildschirm nicht sehen kannst.</string>
+    <string name="settings_buzz">Vibrieren, wenn waagerecht</string>
+    <!-- A setting's value: switched on -->
+    <string name="settings_on">An</string>
+    <!-- A setting's value: switched off -->
+    <string name="settings_off">Aus</string>
+    <!-- Button-like row (verb) -->
+    <string name="settings_calibrate">Kalibrieren</string>
+    <!-- The calibration's state: one has been saved (past participle, "is set") -->
+    <string name="settings_calibration_set">Kalibriert</string>
+    <string name="settings_calibration_not_set">Nicht kalibriert</string>
+    <string name="settings_calibrate_note">Lege das Telefon auf etwas, von dem du glaubst, dass es waagerecht ist, und drücke dann. Jede Haltung wird einzeln kalibriert.</string>
+    <!-- The same row when this way of holding the phone already has a saved zero; a second press replaces it -->
+    <string name="settings_calibrate_armed">Kalibrieren — erneut tippen</string>
+    <string name="settings_calibrate_armed_value">Ersetzt den gespeicherten Nullpunkt für die aktuelle Haltung des Telefons.</string>
+    <string name="settings_calibrate_armed_new">Setzt den Nullpunkt auf die aktuelle Lage des Telefons.</string>
+    <string name="settings_forget">Kalibrierung vergessen</string>
+    <!-- The same row after one press; a second press forgets -->
+    <string name="settings_forget_armed">Kalibrierung vergessen — erneut tippen</string>
+    <string name="settings_forget_value">Alle fünf Ausrichtungen</string>
+    <string name="settings_forget_armed_value">Alle Ausrichtungen kehren zur Werkseinstellung zurück und müssen mit einer verlässlichen Fläche neu kalibriert werden.</string>
+
+    <!-- ============================================================ -->
+    <!-- About dialog. Keep the names of the app, people, projects and licences as they are -->
+
+    <!-- %1$s is the version number -->
+    <string name="about_title">Level %1$s</string>
+    <!-- Heading of the privacy paragraph in About -->
+    <string name="about_privacy_heading">Datenschutz</string>
+    <!-- Heading of the terms paragraph in About -->
+    <string name="about_terms_heading">Bedingungen</string>
+    <string name="about_what">Eine Wasserwaage, die erkennt, ob das Telefon flach liegt oder auf einer Kante steht, und für jede Lage die passende Libelle zeigt. Sie meldet nur dann „waagerecht“, wenn es wirklich waagerecht ist.</string>
+    <string name="about_privacy">Keine Berechtigungen und kein Internetzugang, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. Die App liest den Beschleunigungssensor des Telefons und speichert nur deine Einstellungen und deine Kalibrierung auf diesem Telefon. Es gibt keine Werbung, keine Analyse und kein Tracking. „Lamas füttern“ unter Über öffnet nur beim Antippen eine Spendenseite (square.link) im Browser. Die App sendet nichts dorthin; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_accuracy">Ein Telefon ist keine Wasserwaage für den Maschinenbau. Kalibriere es gegen eine Fläche, der du traust, und behandle die letzte Stelle eher als Hinweis denn als Tatsache.</string>
+    <string name="about_built_on">Nach Level von Antoine Vianey und dem Bubble-Forks von woheller69, von dem die Ausrichtungsmathematik stammt.</string>
+    <!-- The name of the app's licence -->
+    <string name="about_terms">Level ist freie Software unter der GNU General Public License, Version 3 oder später. Sie kommt ohne Gewährleistung: Nutzung auf eigenes Risiko. Sie ist kein Präzisionsinstrument: Verlasse dich nicht darauf, wo eine falsche Anzeige Schaden anrichten könnte. Eine Spende über „Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende gleich.</string>
+    <string name="about_licence">GNU General Public License v3 oder später</string>
+    <string name="about_icons">Symbole aus Material Symbols, Apache 2.0</string>
+    <!-- The donation link label, beside a drawing of a llama. A fixed phrase: a verb and an object, so the reader knows what pressing it does -->
+    <string name="about_feed_the_llamas">Lamas füttern</string>
+    <!-- Toast when no app on the phone can open the donation link -->
+    <!-- Button that closes the About dialog -->
+    <string name="about_close">Schließen</string>
+    <!-- Licences page, reached from About -->
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s benötigt hier keinen Lizenztext.</string>
+    <string name="licences_licence">Level ist freie Software unter der GNU General Public License, Version 3 oder später. Copyright wander wildwood und 2014 Antoine Vianey für die Teile, die von ihm stammen.</string>
+    <string name="about_no_browser_address">Es ist kein Browser installiert. Die Adresse lautet %1$s.</string>
+    <string name="vial_level">Die Libelle: waagerecht</string>
+    <string name="vial_not_level">Die Libelle: nicht waagerecht</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Es ist keine E-Mail-App installiert. Die Adresse lautet %1$s.</string>
+    <!-- shared-about: what a screen reader says for an About drawer, the heading passed in -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie macht</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood entwickelt, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, sofern du es nicht selbst irgendwohin sendest, und beim Entwickler kommt nichts an.</string>
+    <string name="privacy_contact_title">So erreichst du uns</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Aufsichtsbehörde beschweren. Da die App nur auf deinem Telefon speichert, kannst du das meiste selbst tun: Lösche die App-Daten in den Android-Einstellungen oder deinstalliere die App.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App übermittelt dem Entwickler keine personenbezogenen Daten, daher braucht er dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon installiert ist, folgt die App seinem Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
